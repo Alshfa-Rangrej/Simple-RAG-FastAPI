@@ -60,9 +60,10 @@ rag_chain={
 
 
 
+
 #end point register
 
 @app.post("/ask", response_model=AnswerResponse)
 def ask_question(req:QueryRequest):
     answer=rag_chain.invoke(req.question)
-    return AnswerResponse(status="success 200", result=answer)
+    return AnswerResponse(status="success 200", result=answer)   #FastAPI automatically generates and serves Swagger UI at /docs from your routes, Python type hints, and Pydantic models—you don't have to write HTML or frontend code for it
