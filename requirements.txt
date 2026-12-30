@@ -6,6 +6,8 @@ pypdf
 langchain-core
 langchain-community
 langchain-text-splitters #chunking
-langchain-huggingface
-sentence-transformers #embeddings
+#langchain-huggingface
+#sentence-transformers #embeddings
 langchain-google-genai
+streamlit
+requests

@@ -4,13 +4,13 @@ from pydantic import BaseModel , Field #validation
 
 from langchain_community.document_loaders import PyPDFLoader 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
+# from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableParallel,RunnablePassthrough
-
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 load_dotenv()
 
@@ -34,7 +34,7 @@ docs=loader.load()
 
 splitter=RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
 chunks=splitter.split_documents(docs)
-embeddings=HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+embeddings=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 vectorstore=InMemoryVectorStore.from_documents(chunks,embedding=embeddings)
 Retriever=vectorstore.as_retriever(search_kwargs={"k":2})
 
@@ -57,9 +57,6 @@ rag_chain={
 #query=input("input your query")
 
 #response=rag_chain.invoke(query)
-
-
-
 
 #end point register
 
